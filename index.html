@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1c">
+<title>Sorte na Mão</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <svg class="cloud" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M18 44c-6.6 0-12-5.2-12-11.6C6 26.1 10.9 21 17.2 20.5 19 13.5 25.2 8 32.8 8c8.9 0 16.2 7 16.7 15.7C55 24.6 59 29.2 59 34.6 59 40.8 54 46 47.7 46H18z" fill="#eaf7f0"/>
+        <rect x="25" y="26" width="4.6" height="13" rx="2.3" fill="#0a0f1c"/>
+        <rect x="35.4" y="26" width="4.6" height="13" rx="2.3" fill="#0a0f1c"/>
+      </svg>
+      <div>
+        <h1>Sorte na Mão</h1>
+        <p id="brandSub">Loterias Caixa</p>
+      </div>
+    </div>
+    <button id="btnRefreshTop" class="icon-btn" data-action="refresh" aria-label="Atualizar resultados" title="Atualizar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="view"></main>
+
+  <nav id="tabs">
+    <button class="tab active" data-tab="jogar" aria-label="Jogar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="16" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/>
+      </svg>
+      <span>Jogar</span>
+    </button>
+    <button class="tab" data-tab="jogos" aria-label="Meus jogos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V11a2.5 2.5 0 0 0 0 5v1.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V16a2.5 2.5 0 0 0 0-5V9.5z"/>
+        <path d="M14 7.5v12" stroke-dasharray="1.5 2.6"/>
+      </svg>
+      <span>Meus jogos</span>
+    </button>
+    <button class="tab" data-tab="resultados" aria-label="Resultados">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h2a2 2 0 0 1 0 4h-1"/><path d="M7 5H5a2 2 0 0 0 0 4h1"/>
+      </svg>
+      <span>Resultados</span>
+    </button>
+    <button class="tab" data-tab="ajustes" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+      </svg>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+</div>
+
+<div id="toast"></div>
+<div id="modal"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
